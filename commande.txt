@@ -1,0 +1,47 @@
+! → Passer en mode privilégié et configuration globale
+Switch> enable
+Switch# configure terminal
+
+! → Nommer le switch
+Switch(config)# hostname SW1
+
+! → Configurer VLAN 1 avec IP et activer l'interface
+SW1(config)# interface vlan 1
+SW1(config-if)# ip address 10.10.10.2 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+
+! → Configurer le mot de passe enable (privilégié)
+SW1(config)# enable secret cisco
+
+! → Configurer mot de passe console
+SW1(config)# line console 0
+SW1(config-line)# password cisco
+SW1(config-line)# login
+SW1(config-line)# exit
+
+! → Crypter les mots de passe en clair
+SW1(config)# service password-encryption
+
+! → Définir le nom de domaine nécessaire pour SSH
+SW1(config)# ip domain-name matar.com
+
+! → Générer la clé RSA pour SSH (taille recommandée 1024 bits)
+SW1(config)# crypto key generate rsa
+The name for the keys will be: SW1.matar.com
+Choose the size of the key modulus in bits (1024 recommended): 1024
+
+! → Créer un utilisateur local pour SSH
+SW1(config)# username admin password cisco
+
+! → Configurer VTY pour SSH seulement
+SW1(config)# line vty 0 4
+SW1(config-line)# login local
+SW1(config-line)# transport input ssh
+SW1(config-line)# exit
+
+! → Sauvegarder la configuration
+SW1# copy running-config startup-config
+
+! → Vérifier que SSH est actif
+SW1# show ip ssh
