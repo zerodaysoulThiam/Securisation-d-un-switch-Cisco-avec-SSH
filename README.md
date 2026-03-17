@@ -58,3 +58,11 @@ SW1(config-line)# exit
 ! Sauvegarde
 SW1# copy running-config startup-config
 SW1# show ip ssh
+
+### 🔗 Liens et contacts
+
+🌐 Site personnel : engineermokhtar.tech
+
+✉️ Email : mokhtar.thiam@securitenumerique-sn.com
+
+📂 Fichier Packet Tracer : SW1.pkt (à inclure dans le repo)
